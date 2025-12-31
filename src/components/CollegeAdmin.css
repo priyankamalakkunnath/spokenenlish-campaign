@@ -1,0 +1,233 @@
+.college-admin-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+.college-admin-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(0, 191, 255, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 70% 50%, rgba(30, 144, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.college-admin-card {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid rgba(0, 191, 255, 0.3);
+  border-radius: 20px;
+  padding: 3rem;
+  max-width: 1000px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 191, 255, 0.3);
+  animation: fadeInUp 0.6s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.college-admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid rgba(0, 191, 255, 0.2);
+}
+
+.college-admin-header h1 {
+  color: #00bfff;
+  font-size: 2.5rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.college-admin-subtitle {
+  color: #87ceeb;
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+}
+
+.college-admin-program {
+  color: #b0e0e6;
+  font-size: 1rem;
+  margin: 0.5rem 0 0 0;
+  font-style: italic;
+}
+
+.logout-btn {
+  padding: 0.7rem 1.5rem;
+  background: rgba(255, 69, 0, 0.2);
+  color: #ff8c69;
+  border: 2px solid rgba(255, 69, 0, 0.3);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.logout-btn:hover {
+  background: rgba(255, 69, 0, 0.3);
+  border-color: rgba(255, 69, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.college-admin-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.admin-buttons-section h2 {
+  color: #00bfff;
+  font-size: 1.8rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.section-description {
+  color: #e0f7ff;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.admin-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.admin-button {
+  background: rgba(26, 26, 26, 0.9);
+  border: 2px solid rgba(0, 191, 255, 0.3);
+  border-radius: 15px;
+  padding: 2rem;
+  text-decoration: none;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.admin-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 191, 255, 0.4);
+  border-color: #00bfff;
+  background: rgba(0, 191, 255, 0.1);
+}
+
+.admin-login-btn {
+  border-color: rgba(255, 20, 147, 0.3);
+}
+
+.admin-login-btn:hover {
+  border-color: #ff1493;
+  box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+  background: rgba(255, 20, 147, 0.1);
+}
+
+.staff-login-btn {
+  border-color: rgba(50, 205, 50, 0.3);
+}
+
+.staff-login-btn:hover {
+  border-color: #32cd32;
+  box-shadow: 0 10px 30px rgba(50, 205, 50, 0.4);
+  background: rgba(50, 205, 50, 0.1);
+}
+
+.button-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.button-content h3 {
+  color: #00bfff;
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.admin-login-btn .button-content h3 {
+  color: #ff1493;
+}
+
+.staff-login-btn .button-content h3 {
+  color: #32cd32;
+}
+
+.button-content p {
+  color: #d3d3d3;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.public-registration-link {
+  background: rgba(26, 26, 26, 0.6);
+  border: 2px solid rgba(138, 43, 226, 0.3);
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.public-registration-link h3 {
+  color: #da70d6;
+  font-size: 1.5rem;
+  margin: 0 0 1rem 0;
+}
+
+.public-registration-link p {
+  color: #e0f7ff;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.registration-link-btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #8a2be2 0%, #da70d6 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.registration-link-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+}
+
+.college-admin-loading {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #00bfff;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

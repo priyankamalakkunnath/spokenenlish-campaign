@@ -1,0 +1,464 @@
+.registration-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+  backdrop-filter: blur(5px);
+}
+
+.registration-modal {
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid rgba(255, 20, 147, 0.5);
+  border-radius: 20px;
+  padding: 3rem;
+  max-width: 700px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(255, 20, 147, 0.4);
+  animation: slideUp 0.3s ease-out;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 20, 147, 0.2);
+  color: #ffc0cb;
+  border: 2px solid rgba(255, 20, 147, 0.3);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.close-btn:hover:not(:disabled) {
+  background: rgba(255, 20, 147, 0.3);
+  border-color: rgba(255, 20, 147, 0.5);
+  transform: rotate(90deg);
+}
+
+.close-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.registration-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.registration-header h2 {
+  color: #ff1493;
+  font-size: 2rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.registration-subtitle {
+  color: #ffc0cb;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  color: #ffc0cb;
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label-icon {
+  font-size: 1.2rem;
+}
+
+.form-group input {
+  padding: 1rem;
+  background: rgba(26, 26, 26, 0.8);
+  border: 2px solid rgba(255, 20, 147, 0.3);
+  border-radius: 10px;
+  font-size: 1rem;
+  color: white;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #ff1493;
+  box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.2);
+  background: rgba(26, 26, 26, 1);
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 192, 203, 0.5);
+}
+
+.form-group input.error {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+}
+
+.error-text {
+  color: #ff6b6b;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.error-message {
+  background: rgba(255, 107, 107, 0.1);
+  border: 2px solid rgba(255, 107, 107, 0.3);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+  color: #ff6b6b;
+  font-size: 0.95rem;
+  text-align: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.error-message::before {
+  content: "⚠️ ";
+  margin-right: 0.5rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.submit-btn,
+.cancel-btn {
+  flex: 1;
+  padding: 1rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 20, 147, 0.5);
+  background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: rgba(26, 26, 26, 0.8);
+  color: #ffc0cb;
+  border: 2px solid rgba(255, 20, 147, 0.3);
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: rgba(255, 20, 147, 0.1);
+  border-color: rgba(255, 20, 147, 0.5);
+  transform: translateY(-2px);
+}
+
+.cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success-message {
+  text-align: center;
+  padding: 2rem 0;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: white;
+  margin: 0 auto 1.5rem;
+  animation: scaleIn 0.5s ease-out;
+}
+
+.success-message h3 {
+  color: #ff1493;
+  font-size: 1.8rem;
+  margin: 0 0 1rem 0;
+}
+
+.success-message p {
+  color: #ffc0cb;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.qr-code-section {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid rgba(255, 20, 147, 0.3);
+}
+
+.qr-code-label {
+  color: #ffc0cb;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.qr-code-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 15px;
+  margin: 1rem 0;
+  border: 3px solid rgba(255, 20, 147, 0.3);
+}
+
+.face-preview {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.face-preview-image {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 20, 147, 0.6);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.camera-preview-container {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.camera-preview-video {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 20, 147, 0.6);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  background: #000;
+  transform: scaleX(-1); /* Mirror the video for better UX */
+}
+
+.camera-controls {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  max-width: 400px;
+  justify-content: center;
+}
+
+.capture-photo-btn,
+.cancel-camera-btn {
+  flex: 1;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.capture-photo-btn {
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+}
+
+.capture-photo-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 20, 147, 0.5);
+  background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+}
+
+.cancel-camera-btn {
+  background: rgba(26, 26, 26, 0.8);
+  color: #ffc0cb;
+  border: 2px solid rgba(255, 20, 147, 0.3);
+}
+
+.cancel-camera-btn:hover {
+  background: rgba(255, 20, 147, 0.1);
+  border-color: rgba(255, 20, 147, 0.5);
+  transform: translateY(-2px);
+}
+
+.face-capture-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.capture-face-btn {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.capture-face-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 20, 147, 0.5);
+  background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+}
+
+.capture-face-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.helper-text {
+  color: rgba(255, 192, 203, 0.7);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  line-height: 1.4;
+}
+
+.qr-code-hint {
+  color: #ffc0cb;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  opacity: 0.9;
+  text-align: center;
+}
+
+.registration-details {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(26, 26, 26, 0.5);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.registration-details p {
+  color: #ffc0cb;
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+
+.registration-details strong {
+  color: #ff1493;
+  margin-right: 0.5rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .registration-modal {
+    padding: 2rem 1.5rem;
+    width: 95%;
+  }
+
+  .registration-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .close-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+  }
+}
+

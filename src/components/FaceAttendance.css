@@ -1,0 +1,408 @@
+.face-attendance-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease-out;
+  backdrop-filter: blur(5px);
+}
+
+.face-attendance-modal {
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid rgba(255, 20, 147, 0.5);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(255, 20, 147, 0.4);
+  animation: slideUp 0.3s ease-out;
+  position: relative;
+}
+
+.face-attendance-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 20, 147, 0.2);
+  color: #ffc0cb;
+  border: 2px solid rgba(255, 20, 147, 0.3);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  z-index: 10;
+}
+
+.face-attendance-close-btn:hover {
+  background: rgba(255, 20, 147, 0.3);
+  border-color: rgba(255, 20, 147, 0.5);
+  transform: rotate(90deg);
+}
+
+.face-attendance-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.face-attendance-header h2 {
+  color: #ff1493;
+  font-size: 2rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.face-attendance-header p {
+  color: #ffc0cb;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.face-attendance-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.face-attendance-video-container {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  height: 500px;
+  max-height: 500px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: rgba(26, 26, 26, 0.8);
+  border: 3px solid rgba(255, 20, 147, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(255, 20, 147, 0.3);
+}
+
+.face-attendance-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* Mirror the video for better UX */
+  background: #000;
+}
+
+.face-attendance-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: #ffc0cb;
+  text-align: center;
+  padding: 2rem;
+}
+
+.face-attendance-placeholder-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.face-attendance-placeholder p {
+  margin: 1rem 0;
+  font-size: 1.1rem;
+}
+
+.face-attendance-processing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  color: #ffc0cb;
+}
+
+.face-attendance-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 20, 147, 0.2);
+  border-top-color: #ff1493;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.face-attendance-error {
+  padding: 1rem;
+  background: rgba(255, 0, 0, 0.2);
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 0, 0, 0.5);
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.face-attendance-retry-btn {
+  padding: 0.5rem 1rem;
+  background: rgba(255, 0, 0, 0.3);
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 0, 0, 0.5);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.face-attendance-retry-btn:hover {
+  background: rgba(255, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.face-attendance-stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(255, 20, 147, 0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 20, 147, 0.3);
+}
+
+.face-attendance-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.face-attendance-stat-label {
+  color: #ffc0cb;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.face-attendance-stat-value {
+  color: #ff1493;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.face-attendance-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.face-attendance-start-btn,
+.face-attendance-stop-btn {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  min-width: 200px;
+}
+
+.face-attendance-start-btn {
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+}
+
+.face-attendance-start-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 20, 147, 0.5);
+  background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+}
+
+.face-attendance-stop-btn {
+  background: rgba(255, 0, 0, 0.3);
+  color: #ff6b6b;
+  border: 2px solid rgba(255, 0, 0, 0.5);
+}
+
+.face-attendance-stop-btn:hover:not(:disabled) {
+  background: rgba(255, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.face-attendance-start-btn:disabled,
+.face-attendance-stop-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.face-attendance-info {
+  padding: 1rem;
+  background: rgba(255, 20, 147, 0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 20, 147, 0.2);
+}
+
+.face-attendance-info p {
+  color: #ffc0cb;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Notification Toast */
+.face-attendance-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 3000;
+  min-width: 300px;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  animation: slideInRight 0.3s ease-out;
+}
+
+.face-attendance-notification-success {
+  border-color: #4caf50;
+}
+
+.face-attendance-notification-error {
+  border-color: #f44336;
+}
+
+.face-attendance-notification-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.face-attendance-notification-success .face-attendance-notification-icon {
+  background: #4caf50;
+  color: white;
+}
+
+.face-attendance-notification-error .face-attendance-notification-icon {
+  background: #f44336;
+  color: white;
+}
+
+.face-attendance-notification-message {
+  flex: 1;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.face-attendance-notification-close {
+  background: transparent;
+  border: none;
+  color: #ffc0cb;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.face-attendance-notification-close:hover {
+  color: #ff1493;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .face-attendance-modal {
+    width: 95%;
+    padding: 1.5rem;
+  }
+
+  .face-attendance-video-container {
+    height: 400px;
+    min-height: 300px;
+  }
+
+  .face-attendance-stats {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .face-attendance-notification {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    min-width: auto;
+    max-width: none;
+  }
+}
+

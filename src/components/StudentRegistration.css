@@ -1,0 +1,375 @@
+.student-registration-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+.student-registration-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 70% 50%, rgba(218, 112, 214, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.student-registration-card {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid rgba(138, 43, 226, 0.3);
+  border-radius: 20px;
+  padding: 3rem;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(138, 43, 226, 0.3);
+  animation: fadeInUp 0.6s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.registration-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid rgba(138, 43, 226, 0.2);
+}
+
+.registration-header h1 {
+  color: #da70d6;
+  font-size: 2.5rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.registration-subtitle {
+  color: #dda0dd;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.college-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.info-card {
+  background: rgba(26, 26, 26, 0.6);
+  border: 2px solid rgba(138, 43, 226, 0.3);
+  border-radius: 15px;
+  padding: 2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  border-color: rgba(138, 43, 226, 0.5);
+  background: rgba(138, 43, 226, 0.05);
+}
+
+.info-icon {
+  font-size: 3rem;
+  flex-shrink: 0;
+}
+
+.info-content {
+  flex: 1;
+}
+
+.info-content h3 {
+  color: #da70d6;
+  font-size: 1.5rem;
+  margin: 0 0 1rem 0;
+}
+
+.info-details {
+  color: #e0f7ff;
+}
+
+.info-details p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.info-details strong {
+  color: #dda0dd;
+  margin-right: 0.5rem;
+}
+
+.registration-action {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.time-remaining {
+  background: rgba(138, 43, 226, 0.15);
+  border: 2px solid rgba(138, 43, 226, 0.3);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.time-remaining-label {
+  color: #da70d6;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.time-remaining-value {
+  color: #e0f7ff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.register-button {
+  padding: 1.2rem 3rem;
+  background: linear-gradient(135deg, #8a2be2 0%, #da70d6 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+}
+
+.register-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(138, 43, 226, 0.5);
+}
+
+.register-button:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.register-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.registration-note {
+  color: #dda0dd;
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+.registration-closed-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.closed-message {
+  background: rgba(255, 69, 0, 0.15);
+  border: 2px solid rgba(255, 69, 0, 0.3);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.closed-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.closed-message h3 {
+  color: #ff8c69;
+  font-size: 1.5rem;
+  margin: 0 0 1rem 0;
+}
+
+.closed-message p {
+  color: #e0f7ff;
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.back-section {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 2px solid rgba(138, 43, 226, 0.2);
+}
+
+.back-btn {
+  padding: 0.8rem 2rem;
+  background: rgba(138, 43, 226, 0.2);
+  color: #dda0dd;
+  border: 2px solid rgba(138, 43, 226, 0.3);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: rgba(138, 43, 226, 0.3);
+  border-color: rgba(138, 43, 226, 0.5);
+  transform: translateY(-2px);
+}
+
+.error-message {
+  text-align: center;
+  padding: 3rem;
+  color: #e0f7ff;
+}
+
+.error-message h2 {
+  color: #ff6b6b;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.error-message p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.qr-code-section {
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+}
+
+.qr-code-card {
+  background: rgba(26, 26, 26, 0.6);
+  border: 2px solid rgba(138, 43, 226, 0.3);
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.qr-code-card:hover {
+  border-color: rgba(138, 43, 226, 0.5);
+  background: rgba(138, 43, 226, 0.05);
+}
+
+.qr-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.qr-code-icon {
+  font-size: 2rem;
+}
+
+.qr-code-header h3 {
+  color: #da70d6;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.qr-code-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.qr-code-actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.download-qr-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #8a2be2 0%, #da70d6 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(138, 43, 226, 0.3);
+}
+
+.download-qr-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(138, 43, 226, 0.5);
+}
+
+.download-qr-btn:active {
+  transform: translateY(0);
+}
+
+.download-icon {
+  font-size: 1.1rem;
+}
+
+.qr-code-url {
+  color: #dda0dd;
+  font-size: 0.9rem;
+  margin: 1rem 0 0.5rem 0;
+  word-break: break-all;
+  font-family: 'Courier New', monospace;
+}
+
+.qr-code-hint {
+  color: #e0f7ff;
+  font-size: 0.95rem;
+  margin: 0.5rem 0 0 0;
+  font-style: italic;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .student-registration-card {
+    padding: 2rem;
+  }
+
+  .registration-header h1 {
+    font-size: 2rem;
+  }
+
+  .info-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .info-icon {
+    margin: 0 auto;
+  }
+
+  .register-button {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+}
+

@@ -1,0 +1,15 @@
+==========================================
+  ST. THOMAS COLLEGE - SPOKEN ENGLISH CAMPAIGN
+==========================================
+
+To access the website, open your browser and go to:
+
+  http://localhost:5173
+
+Or click this link (if your terminal supports it):
+  http://localhost:5173
+
+If port 5173 is busy, check the terminal for the actual port number.
+
+==========================================
+

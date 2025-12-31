@@ -1,0 +1,751 @@
+.qr-scanner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease-out;
+  backdrop-filter: blur(5px);
+}
+
+.qr-scanner-modal {
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid rgba(255, 20, 147, 0.5);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(255, 20, 147, 0.4);
+  animation: slideUp 0.3s ease-out;
+  position: relative;
+}
+
+.qr-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 20, 147, 0.2);
+  color: #ffc0cb;
+  border: 2px solid rgba(255, 20, 147, 0.3);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  z-index: 10;
+}
+
+.qr-close-btn:hover {
+  background: rgba(255, 20, 147, 0.3);
+  border-color: rgba(255, 20, 147, 0.5);
+  transform: rotate(90deg);
+}
+
+.qr-scanner-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.qr-scanner-header h2 {
+  color: #ff1493;
+  font-size: 2rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.qr-scanner-subtitle {
+  color: #ffc0cb;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.qr-scanner-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.qr-scanner-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.qr-scanner-view {
+  width: 100%;
+  min-height: 400px;
+  height: 500px;
+  max-height: 500px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: rgba(26, 26, 26, 0.8);
+  border: 3px solid rgba(255, 20, 147, 0.6);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(255, 20, 147, 0.3);
+}
+
+.qr-scanner-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: #ffc0cb;
+  text-align: center;
+  padding: 2rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  background: rgba(26, 26, 26, 0.9);
+}
+
+.qr-scanner-placeholder .qr-loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 20, 147, 0.2);
+  border-top-color: #ff1493;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+.qr-placeholder-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.qr-placeholder-hint {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-top: 0.5rem;
+}
+
+.qr-scanner-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.qr-start-btn,
+.qr-stop-btn,
+.qr-cancel-btn {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.qr-start-btn {
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  flex: 1;
+}
+
+.qr-start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 20, 147, 0.5);
+  background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+}
+
+.qr-stop-btn {
+  background: rgba(255, 0, 0, 0.3);
+  color: #ff6b6b;
+  border: 2px solid rgba(255, 0, 0, 0.5);
+  flex: 1;
+}
+
+.qr-stop-btn:hover {
+  background: rgba(255, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.qr-cancel-btn {
+  background: rgba(26, 26, 26, 0.8);
+  color: #ffc0cb;
+  border: 2px solid rgba(255, 20, 147, 0.3);
+}
+
+.qr-cancel-btn:hover {
+  background: rgba(255, 20, 147, 0.1);
+  border-color: rgba(255, 20, 147, 0.5);
+  transform: translateY(-2px);
+}
+
+.qr-error-message {
+  padding: 1rem;
+  background: rgba(255, 0, 0, 0.2);
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 0, 0, 0.5);
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.qr-retry-camera-btn {
+  padding: 0.5rem 1rem;
+  background: rgba(255, 20, 147, 0.2);
+  color: #ffc0cb;
+  border: 2px solid rgba(255, 20, 147, 0.3);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  margin-top: 0.5rem;
+}
+
+.qr-retry-camera-btn:hover {
+  background: rgba(255, 20, 147, 0.3);
+  border-color: rgba(255, 20, 147, 0.5);
+  transform: translateY(-2px);
+}
+
+.qr-scanner-instructions {
+  text-align: center;
+  color: #ffc0cb;
+  font-size: 0.9rem;
+  padding: 1rem;
+  background: rgba(26, 26, 26, 0.5);
+  border-radius: 10px;
+}
+
+.qr-scanner-instructions p {
+  margin: 0.5rem 0;
+}
+
+.qr-scan-result {
+  padding: 1rem 0;
+}
+
+.qr-loading {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #ffc0cb;
+}
+
+.qr-loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(255, 20, 147, 0.2);
+  border-top-color: #ff1493;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.qr-success,
+.qr-error-result {
+  text-align: center;
+  padding: 2rem;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.qr-success-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: white;
+  margin: 0 auto 1.5rem;
+  animation: scaleIn 0.5s ease-out;
+}
+
+.qr-error-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.qr-success h3,
+.qr-error-result h3 {
+  color: #ff1493;
+  font-size: 1.8rem;
+  margin: 0 0 1rem 0;
+}
+
+.qr-error-result p,
+.qr-error-message {
+  color: #ffc0cb;
+  font-size: 1.1rem;
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  background: rgba(255, 0, 0, 0.1);
+  border-radius: 8px;
+  border-left: 3px solid #ff6b6b;
+}
+
+.qr-info-message {
+  color: #ffc0cb;
+  font-size: 1rem;
+  margin: 0.5rem 0 1.5rem 0;
+  padding: 0.5rem;
+  background: rgba(255, 20, 147, 0.1);
+  border-radius: 8px;
+  border-left: 3px solid #ff1493;
+}
+
+.qr-student-info {
+  background: rgba(26, 26, 26, 0.8);
+  border: 2px solid rgba(255, 20, 147, 0.2);
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.qr-info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.qr-info-label {
+  color: #ff1493;
+  font-weight: 600;
+  font-size: 0.9rem;
+  min-width: 100px;
+}
+
+.qr-info-value {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.qr-scanned-data {
+  background: rgba(26, 26, 26, 0.8);
+  border: 2px solid rgba(255, 20, 147, 0.2);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+  color: #ffc0cb;
+  word-break: break-all;
+}
+
+.qr-scanned-data strong {
+  color: #ff1493;
+  margin-right: 0.5rem;
+}
+
+.qr-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.qr-scan-again-btn,
+.qr-close-modal-btn {
+  flex: 1;
+  padding: 1rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.qr-scan-again-btn {
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+}
+
+.qr-scan-again-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 20, 147, 0.5);
+  background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+}
+
+.qr-close-modal-btn {
+  background: rgba(26, 26, 26, 0.8);
+  color: #ffc0cb;
+  border: 2px solid rgba(255, 20, 147, 0.3);
+}
+
+.qr-close-modal-btn:hover {
+  background: rgba(255, 20, 147, 0.1);
+  border-color: rgba(255, 20, 147, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Override html5-qrcode styles */
+.qr-scanner-view > div {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 400px !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+
+.qr-scanner-view > div > div:first-child {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 400px !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Hide html5-qrcode dashboard and camera selection */
+div[id*="qr-reader"] > div:first-child {
+  display: none !important;
+}
+
+div[id*="qr-reader__dashboard"] {
+  display: none !important;
+}
+
+div[id*="qr-reader__camera_selection"] {
+  display: none !important;
+}
+
+/* Ensure video element is visible and properly sized */
+div[id*="qr-reader"] {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 400px !important;
+  max-height: 500px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 15px !important;
+}
+
+div[id*="qr-reader"] video {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 400px !important;
+  max-height: 500px !important;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 12px !important;
+  position: relative !important;
+  z-index: 10 !important;
+  background: #000 !important;
+}
+
+/* Make the QR scanning box visible - this is the inner pink box where QR code should be placed */
+div[id*="qr-reader"] > div > div {
+  border: 4px solid rgba(255, 20, 147, 1) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 0 25px rgba(255, 20, 147, 0.8), inset 0 0 20px rgba(255, 20, 147, 0.2) !important;
+  position: relative !important;
+  z-index: 10 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+
+/* Hide QR box overlay for face attendance mode - show full video */
+.qr-scanner-view.face-mode div[id*="qr-reader"] > div > div {
+  border: none !important;
+  box-shadow: none !important;
+  display: none !important;
+}
+
+/* Ensure video is full screen in face mode */
+.qr-scanner-view.face-mode div[id*="qr-reader"] video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Ensure the scanning box is centered and visible */
+div[id*="qr-reader"] > div {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Hide placeholder when video is present */
+.qr-scanner-view:has(video) .qr-scanner-placeholder,
+.qr-scanner-view:has(div[id*="qr-reader"]) .qr-scanner-placeholder {
+  display: none !important;
+}
+
+/* Hide scanning indicator when video is present */
+.qr-scanner-view:has(video) .qr-scanning-indicator {
+  display: none !important;
+}
+
+/* Ensure html5-qrcode container and video are always visible when scanner is active */
+.qr-scanner-view div[id*="qr-reader"] {
+  position: relative !important;
+  z-index: 2 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.qr-scanner-view div[id*="qr-reader"] video {
+  position: relative !important;
+  z-index: 3 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: #000 !important;
+}
+
+/* Scanning indicator */
+.qr-scanning-indicator {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 20, 147, 0.8);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.qr-scanning-pulse {
+  width: 10px;
+  height: 10px;
+  background: #ff1493;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+.qr-scanner-view:has(video) .qr-scanning-indicator {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .qr-scanner-modal {
+    padding: 1.5rem;
+    width: 95%;
+  }
+
+  .qr-scanner-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .qr-scanner-view {
+    min-height: 250px;
+  }
+
+  .qr-scanner-controls {
+    flex-direction: column;
+  }
+
+  .qr-actions {
+    flex-direction: column;
+  }
+
+  .qr-info-label {
+    min-width: 80px;
+  }
+
+  .qr-notification {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    min-width: auto;
+    max-width: none;
+  }
+}
+
+/* Notification Toast */
+.qr-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 3000;
+  min-width: 300px;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: slideInRight 0.3s ease-out;
+}
+
+.qr-notification-success {
+  border-color: #4caf50;
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.qr-notification-error {
+  border-color: #f44336;
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.qr-notification-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.qr-notification-success .qr-notification-icon {
+  background: #4caf50;
+  color: white;
+}
+
+.qr-notification-error .qr-notification-icon {
+  background: #f44336;
+  color: white;
+}
+
+.qr-notification-message {
+  flex: 1;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.qr-notification-close {
+  background: transparent;
+  border: none;
+  color: #ffc0cb;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.qr-notification-close:hover {
+  color: #ff1493;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+

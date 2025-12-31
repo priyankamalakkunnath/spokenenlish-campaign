@@ -1,0 +1,120 @@
+.college-program-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.college-program-card {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid rgba(0, 191, 255, 0.3);
+  border-radius: 20px;
+  padding: 2.5rem;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 191, 255, 0.3);
+}
+
+.college-program-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.college-program-header h1 {
+  color: #00bfff;
+  margin: 0 0 0.3rem 0;
+}
+
+.college-program-subtitle {
+  margin: 0;
+  color: #87ceeb;
+  font-size: 0.95rem;
+}
+
+.college-program-intro {
+  color: #e0f7ff;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.program-option {
+  background: rgba(26, 26, 26, 0.9);
+  border: 2px solid rgba(0, 191, 255, 0.3);
+  border-radius: 15px;
+  padding: 1.5rem;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.program-option h3 {
+  margin: 0 0 0.5rem 0;
+  color: #00bfff;
+}
+
+.program-option p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #e0f7ff;
+}
+
+.program-option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 191, 255, 0.3);
+}
+
+.program-option.selected {
+  border-color: #00bfff;
+  background: rgba(0, 191, 255, 0.15);
+}
+
+.program-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.save-btn {
+  padding: 0.9rem 1.8rem;
+  background: linear-gradient(135deg, #00bfff 0%, #1e90ff 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.save-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 191, 255, 0.5);
+}
+
+@media (max-width: 768px) {
+  .college-program-container {
+    padding: 1rem;
+  }
+
+  .college-program-card {
+    padding: 1.8rem;
+  }
+}
+
+
